@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AURA 2k25 Celebration</title>
+    <style>
+    
+
+      :root {
+        --primary: #6200ea;
+        --secondary: #00c6ff;
+        --accent: #ff4081;
+        --background: #1a1a2e;
+        --text: #ffffff;
+      }
+
+      .popup-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        background-color: rgba(0, 0, 0, 0.8);
+        animation: fadeIn 0.5s ease-in-out;
+        overflow: hidden;
+      }
+
+      .popup {
+        position: relative;
+        width: 90%;
+        max-width: 600px;
+        background: var(--background);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 0 30px rgba(98, 0, 234, 0.5),
+          0 0 60px rgba(0, 198, 255, 0.3), 0 0 90px rgba(255, 64, 129, 0.2);
+        text-align: center;
+        overflow: hidden;
+        animation: scaleIn 0.5s ease-in-out;
+        z-index: 10;
+      }
+
+      .popup::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          45deg,
+          transparent 20%,
+          rgba(98, 0, 234, 0.2) 20%,
+          rgba(0, 198, 255, 0.2) 40%,
+          rgba(255, 64, 129, 0.2) 60%,
+          transparent 80%
+        );
+        z-index: -1;
+        animation: rotate 15s linear infinite;
+      }
+
+      .close-btn {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: white;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: transform 0.3s, background 0.3s;
+        z-index: 10;
+      }
+
+      .close-btn:hover {
+        transform: rotate(90deg);
+        background: var(--secondary);
+      }
+
+      .robot {
+        width: 140px;
+        height: 180px;
+        margin: 0 auto 20px;
+        position: relative;
+        z-index: 5;
+      }
+
+      .robot-head {
+        width: 80px;
+        height: 60px;
+        background: #434366;
+        border-radius: 15px;
+        margin: 0 auto;
+        position: relative;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .robot-antenna {
+        width: 6px;
+        height: 20px;
+        background: #6200ea;
+        margin: 0 auto;
+        position: relative;
+        top: -18px;
+      }
+
+      .robot-antenna::before {
+        content: "";
+        position: absolute;
+        top: -8px;
+        left: -4px;
+        width: 14px;
+        height: 8px;
+        background: var(--secondary);
+        border-radius: 50%;
+        animation: pulse 1.5s infinite alternate;
+      }
+
+      .robot-eye {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        background: var(--secondary);
+        border-radius: 50%;
+        top: 15px;
+        animation: blink 4s infinite;
+      }
+
+      .robot-eye.left {
+        left: 15px;
+      }
+
+      .robot-eye.right {
+        right: 15px;
+      }
+
+      .robot-mouth {
+        position: absolute;
+        width: 30px;
+        height: 5px;
+        background: var(--accent);
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 2px;
+      }
+
+      .robot-body {
+        width: 100px;
+        height: 80px;
+        background: #5d5d8d;
+        border-radius: 10px;
+        margin: 5px auto 0;
+        position: relative;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .robot-btn {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--accent);
+        top: 20px;
+      }
+
+      .robot-btn:nth-child(1) {
+        left: 20px;
+        background: var(--secondary);
+        animation: glow 2s infinite alternate;
+      }
+
+      .robot-btn:nth-child(2) {
+        left: 44px;
+        animation: glow 2.5s infinite alternate;
+      }
+
+      .robot-btn:nth-child(3) {
+        right: 20px;
+        background: #ffc107;
+        animation: glow 3s infinite alternate;
+      }
+
+      .robot-arm {
+        width: 20px;
+        height: 60px;
+        background: #434366;
+        position: absolute;
+        top: 15px;
+        border-radius: 8px;
+      }
+
+      .robot-arm.left {
+        left: -25px;
+        transform: rotate(25deg);
+        transform-origin: top right;
+        animation: waveLeft 2s infinite alternate;
+      }
+
+      .robot-arm.right {
+        right: -25px;
+        transform: rotate(-25deg);
+        transform-origin: top left;
+        animation: waveRight 2s infinite alternate;
+      }
+
+      .title {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 10px;
+        background: linear-gradient(
+          to right,
+          var(--primary),
+          var(--secondary),
+          var(--accent)
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 2px 10px rgba(255, 255, 255, 0.1);
+        position: relative;
+        z-index: 5;
+      }
+
+      .subtitle {
+        font-size: 18px;
+        color: var(--text);
+        margin-bottom: 30px;
+        opacity: 0.9;
+        position: relative;
+        z-index: 5;
+      }
+
+      .confetti {
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        background-color: var(--accent);
+        z-index: 2;
+      }
+
+      .confetti-container-left,
+      .confetti-container-right {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        width: 100px;
+        z-index: 1;
+      }
+
+      .confetti-container-left {
+        left: 0;
+      }
+
+      .confetti-container-right {
+        right: 0;
+      }
+
+      /* Airplane with banner styling */
+      .airplane-container {
+        position: absolute;
+        top: 30px;
+        left: -200px;
+        z-index: 20;
+        animation: flyAcross 15s linear infinite;
+        transform-origin: center;
+      }
+
+      .airplane {
+        width: 80px;
+        height: 40px;
+        position: relative;
+      }
+
+      .airplane-body {
+        position: absolute;
+        width: 60px;
+        height: 18px;
+        background: var(--secondary);
+        border-radius: 50px 10px 10px 50px;
+        top: 10px;
+        left: 0;
+      }
+
+      .airplane-nose {
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        background: var(--secondary);
+        border-radius: 50%;
+        top: 11px;
+        left: 58px;
+      }
+
+      .airplane-tail {
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        background: var(--secondary);
+        clip-path: polygon(0 100%, 100% 100%, 100% 0);
+        top: 0;
+        left: 5px;
+      }
+
+      .airplane-wing {
+        position: absolute;
+        height: 10px;
+        background: var(--accent);
+        border-radius: 5px;
+      }
+
+      .airplane-wing.top {
+        width: 40px;
+        top: 5px;
+        left: 20px;
+        transform: translateY(-100%);
+      }
+
+      .airplane-wing.bottom {
+        width: 40px;
+        top: 33px;
+        left: 20px;
+      }
+
+      .airplane-window {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: white;
+        border-radius: 50%;
+        top: 16px;
+        left: 40px;
+      }
+
+      .banner {
+        position: absolute;
+        width: 180px;
+        height: 35px;
+        background: white;
+        top: 20px;
+        left: -185px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 5px;
+        transform-origin: right center;
+        animation: bannerWave 3s ease-in-out infinite;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .banner::before {
+        content: "";
+        position: absolute;
+        width: 3px;
+        height: 20px;
+        background: #ccc;
+        right: -3px;
+        top: 7px;
+      }
+
+      .banner-text {
+        font-family: "Poppins", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--primary);
+        text-align: center;
+        letter-spacing: 1px;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes scaleIn {
+        from {
+          transform: scale(0.8);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes rotate {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes pulse {
+        from {
+          transform: scale(1);
+          background: var(--secondary);
+        }
+        to {
+          transform: scale(1.2);
+          background: var(--accent);
+        }
+      }
+
+      @keyframes blink {
+        0%,
+        45%,
+        55%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.1;
+        }
+      }
+
+      @keyframes glow {
+        from {
+          box-shadow: 0 0 5px currentColor;
+        }
+        to {
+          box-shadow: 0 0 15px currentColor;
+        }
+      }
+
+      @keyframes waveLeft {
+        from {
+          transform: rotate(25deg);
+        }
+        to {
+          transform: rotate(45deg);
+        }
+      }
+
+      @keyframes waveRight {
+        from {
+          transform: rotate(-25deg);
+        }
+        to {
+          transform: rotate(-45deg);
+        }
+      }
+
+      @keyframes confettiLeftToRight {
+        0% {
+          transform: translate(-50px, 0) rotate(0deg) scale(0.8);
+          opacity: 1;
+        }
+        50% {
+          transform: translate(
+              calc(50vw - 50px),
+              calc(-20vh + 100px * var(--random))
+            )
+            rotate(360deg) scale(1);
+          opacity: 0.8;
+        }
+        100% {
+          transform: translate(
+              calc(100vw + 50px),
+              calc(-30vh + 200px * var(--random))
+            )
+            rotate(720deg) scale(0.4);
+          opacity: 0;
+        }
+      }
+
+      @keyframes confettiRightToLeft {
+        0% {
+          transform: translate(50px, 0) rotate(0deg) scale(0.8);
+          opacity: 1;
+        }
+        50% {
+          transform: translate(
+              calc(-50vw + 50px),
+              calc(-20vh + 100px * var(--random))
+            )
+            rotate(360deg) scale(1);
+          opacity: 0.8;
+        }
+        100% {
+          transform: translate(
+              calc(-100vw - 50px),
+              calc(-30vh + 200px * var(--random))
+            )
+            rotate(720deg) scale(0.4);
+          opacity: 0;
+        }
+      }
+
+      @keyframes flyAcross {
+        0% {
+          left: -200px;
+          transform: translateY(0) rotate(0deg);
+        }
+        10% {
+          transform: translateY(-20px) rotate(2deg);
+        }
+        20% {
+          transform: translateY(10px) rotate(-1deg);
+        }
+        30% {
+          transform: translateY(-10px) rotate(1deg);
+        }
+        40% {
+          transform: translateY(5px) rotate(-1deg);
+        }
+        50% {
+          transform: translateY(-15px) rotate(2deg);
+        }
+        60% {
+          transform: translateY(8px) rotate(-1deg);
+        }
+        70% {
+          transform: translateY(-5px) rotate(0deg);
+        }
+        80% {
+          transform: translateY(10px) rotate(1deg);
+        }
+        90% {
+          transform: translateY(-10px) rotate(-1deg);
+        }
+        100% {
+          left: calc(100% + 200px);
+          transform: translateY(0) rotate(0deg);
+        }
+      }
+
+      @keyframes bannerWave {
+        0% {
+          transform: rotate(0deg);
+        }
+        25% {
+          transform: rotate(3deg);
+        }
+        50% {
+          transform: rotate(0deg);
+        }
+        75% {
+          transform: rotate(-3deg);
+        }
+        100% {
+          transform: rotate(0deg);
+        }
+      }
+
+      /* Media Queries for Responsiveness */
+      @media (max-width: 768px) {
+        .popup {
+          padding: 30px 20px;
+        }
+
+        .title {
+          font-size: 26px;
+        }
+
+        .subtitle {
+          font-size: 16px;
+        }
+
+        .airplane-container {
+          transform: scale(0.8);
+          top: 15px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .popup {
+          padding: 25px 15px;
+        }
+
+        .title {
+          font-size: 22px;
+        }
+
+        .subtitle {
+          font-size: 14px;
+        }
+
+        .robot {
+          transform: scale(0.9);
+          margin-bottom: 15px;
+        }
+
+        .close-btn {
+          width: 35px;
+          height: 35px;
+          top: 10px;
+          right: 10px;
+        }
+
+        .airplane-container {
+          transform: scale(0.6);
+          top: 10px;
+        }
+
+        .banner {
+          width: 140px;
+          height: 30px;
+          left: -145px;
+        }
+
+        .banner-text {
+          font-size: 12px;
+        }
+
+        @keyframes flyAcross {
+          0% {
+            left: -150px;
+            transform: translateY(0) rotate(0deg);
+          }
+          /* Other keyframes remain similar but with adjusted values */
+          100% {
+            left: calc(100% + 150px);
+            transform: translateY(0) rotate(0deg);
+          }
+        }
+      }
+
+      @media (max-width: 320px) {
+        .popup {
+          padding: 20px 10px;
+        }
+
+        .title {
+          font-size: 18px;
+        }
+
+        .subtitle {
+          font-size: 12px;
+          margin-bottom: 20px;
+        }
+
+        .robot {
+          transform: scale(0.8);
+          margin-bottom: 10px;
+        }
+
+        .airplane-container {
+          transform: scale(0.5);
+          top: 5px;
+        }
+
+        .banner {
+          width: 120px;
+          height: 25px;
+          left: -125px;
+        }
+
+        .banner-text {
+          font-size: 10px;
+          letter-spacing: 0.5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="popup-container" id="popupContainer">
+      <div class="confetti-container-left" id="confettiLeft"></div>
+      <div class="confetti-container-right" id="confettiRight"></div>
+
+      <!-- Airplane with banner -->
+      <div class="airplane-container">
+        <div class="airplane">
+          <div class="airplane-body"></div>
+          <div class="airplane-nose"></div>
+          <div class="airplane-tail"></div>
+          <div class="airplane-wing top"></div>
+          <div class="airplane-wing bottom"></div>
+          <div class="airplane-window"></div>
+        </div>
+        <div class="banner">
+          <div class="banner-text">ALL ARE INVITED</div>
+        </div>
+      </div>
+
+      <div class="popup">
+        <button class="close-btn" id="closeBtn">&times;</button>
+
+        <div class="robot">
+          <div class="robot-antenna"></div>
+          <div class="robot-head">
+            <div class="robot-eye left"></div>
+            <div class="robot-eye right"></div>
+            <div class="robot-mouth"></div>
+          </div>
+          <div class="robot-body">
+            <div class="robot-btn"></div>
+            <div class="robot-btn"></div>
+            <div class="robot-btn"></div>
+            <div class="robot-arm left"></div>
+            <div class="robot-arm right"></div>
+          </div>
+        </div>
+        <h1 class="title">WELCOME TO AURA 2K25!</h1>
+        <p class="subtitle">
+          Join us for the most spectacular tech fest of the year!
+        </p>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Close popup function
+        document
+          .getElementById("closeBtn")
+          .addEventListener("click", function () {
+            document.getElementById("popupContainer").style.animation =
+              "fadeIn 0.5s ease-in-out reverse forwards";
+            setTimeout(function () {
+              document.getElementById("popupContainer").style.display = "none";
+            }, 500);
+          });
+
+        // Create confetti
+        const confettiColorsLeft = ["#6200EA", "#00C6FF", "#FF4081", "#FFC107"];
+        const confettiColorsRight = [
+          "#6200EA",
+          "#00C6FF",
+          "#FF4081",
+          "#FFC107",
+        ];
+        const confettiLeftContainer = document.getElementById("confettiLeft");
+        const confettiRightContainer = document.getElementById("confettiRight");
+
+        // Adjust confetti count based on screen size
+        const isMobile = window.innerWidth <= 768;
+        const confettiCount = isMobile ? 25 : 50;
+
+        // Create left to right confetti
+        for (let i = 0; i < confettiCount; i++) {
+          const confetti = document.createElement("div");
+          confetti.classList.add("confetti");
+          confetti.style.backgroundColor =
+            confettiColorsLeft[
+              Math.floor(Math.random() * confettiColorsLeft.length)
+            ];
+          confetti.style.setProperty("--random", Math.random());
+          confetti.style.left = `${Math.random() * 100}%`;
+          confetti.style.top = `${Math.random() * 100}%`;
+          confetti.style.transform =
+            "scale(" + (Math.random() * 0.5 + 0.5) + ")";
+          confetti.style.width = `${Math.random() * (isMobile ? 8 : 10) + 5}px`;
+          confetti.style.height = `${
+            Math.random() * (isMobile ? 8 : 10) + 5
+          }px`;
+          confetti.style.borderRadius = Math.random() > 0.5 ? "50%" : "0";
+          confetti.style.animation = `confettiLeftToRight ${
+            Math.random() * 5 + (isMobile ? 8 : 10)
+          }s linear infinite`;
+          confetti.style.animationDelay = `-${Math.random() * 10}s`;
+          confettiLeftContainer.appendChild(confetti);
+        }
+
+        // Create right to left confetti
+        for (let i = 0; i < confettiCount; i++) {
+          const confetti = document.createElement("div");
+          confetti.classList.add("confetti");
+          confetti.style.backgroundColor =
+            confettiColorsRight[
+              Math.floor(Math.random() * confettiColorsRight.length)
+            ];
+          confetti.style.setProperty("--random", Math.random());
+          confetti.style.right = `${Math.random() * 100}%`;
+          confetti.style.top = `${Math.random() * 100}%`;
+          confetti.style.transform =
+            "scale(" + (Math.random() * 0.5 + 0.5) + ")";
+          confetti.style.width = `${Math.random() * (isMobile ? 8 : 10) + 5}px`;
+          confetti.style.height = `${
+            Math.random() * (isMobile ? 8 : 10) + 5
+          }px`;
+          confetti.style.borderRadius = Math.random() > 0.5 ? "50%" : "0";
+          confetti.style.animation = `confettiRightToLeft ${
+            Math.random() * 5 + (isMobile ? 8 : 10)
+          }s linear infinite`;
+          confetti.style.animationDelay = `-${Math.random() * 10}s`;
+          confettiRightContainer.appendChild(confetti);
+        }
+
+        // Adjust airplane size and position based on window size
+        function adjustAirplane() {
+          const airplane = document.querySelector(".airplane-container");
+          if (window.innerWidth <= 320) {
+            airplane.style.transform = "scale(0.5)";
+            airplane.style.top = "5px";
+          } else if (window.innerWidth <= 480) {
+            airplane.style.transform = "scale(0.6)";
+            airplane.style.top = "10px";
+          } else if (window.innerWidth <= 768) {
+            airplane.style.transform = "scale(0.8)";
+            airplane.style.top = "15px";
+          } else {
+            airplane.style.transform = "scale(1)";
+            airplane.style.top = "30px";
+          }
+        }
+
+        // Run on load and on window resize
+        adjustAirplane();
+        window.addEventListener("resize", adjustAirplane);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Food ordering Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+</style>
+<body>
+    <header>
+        <a href="#" class="logo"><i class='bx bxs-food-menu' ></i>Foody</a>
+        <div class="bx bx-menu" id="menu-icon"></div>
+        <ul class="navbar">
+            <li><a href="#home" class="home-active">Home</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#products">Food Items</a></li>
+            <li><a href="#about" >About</a></li>
+            <li><a href="#customers">Customers</a></li>
+        </ul>
+        <!-- Profile -->
+        <ul class="profile">
+            <img src="Person/person3.png" alt="">
+            <span>John Doe</span>
+            <i class='bx bx-caret-down' ></i>
+        </ul>
+    </header>
+    <section class="home swiper" id="home">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide container">
+                <div class="home-text">
+                    <span>Welcome to Foody. <br> Your Favourite Meals just one click away.</span>
+                    <h1>Delicious Delivered.<br>Order, <br>Relax, <br>and Enjoy with Foody.</h1>
+                    <a href="#" class="btn">Order Now<i class='bx bx-right-arrow-alt' ></i></a>
+                </div>
+            </div >
+            <div class="swiper-slide container">
+                <div class="home-text">
+                    <span>Welcome to Foody. <br> Your Favourite Meals just one click away.</span>
+                    <h1>Delicious Delivered.<br>Order, <br>Relax, <br>and Enjoy with Foody.</h1>
+                    <a href="#" class="btn">Order Now<i class='bx bx-right-arrow-alt' ></i></a>
+                </div>
+            </div >
+            <div class="swiper-slide container">
+                <div class="home-text">
+                    <span>Welcome to Foody. <br> Your Favourite Meals just one click away.</span>
+                    <h1>Delicious Delivered.<br>Order, <br>Relax, <br>and Enjoy with Foody.</h1>
+                    <a href="#" class="btn">Order Now<i class='bx bx-right-arrow-alt' ></i></a>
+                </div>
+            </div >
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </section>
+    <!--Catggories-->
+    <section class="categories" id="categories">
+        <div class="heading">
+        <h1><span>An Angry Man is A Hungry Man</span> <br>The Menu</h1>
+        <a href="#" class="btn">View All <i class="bx bx-right-arrow-alt"></i></a>
+        </div>
+        <div class="categories-container">
+            <div class="box box1">
+            <img src="img/starters1.jpg" alt="cat1">
+            <h2>Starters</h2>
+            <span>14 Items</span>
+            <i class='bx bx-right-arrow-alt' ></i>
+        </div>
+        <div class="box box2">
+            <img src="img/veg.jpg" alt="cat1">
+            <h2>Veg</h2>
+            <span>22 Items</span>
+            <i class='bx bx-right-arrow-alt' ></i>
+        </div>
+        <div class="box box3">
+            <img src="img/Nonveg.jpg" alt="cat1">
+            <h2>Non-Veg</h2>
+            <span>20 Items</span>
+            <i class='bx bx-right-arrow-alt' ></i>
+        </div>
+        <div class="box box4">
+            <img src="img/meals.jpg" alt="cat1">
+            <h2>Full-Meals</h2>
+            <span>5 Items</span>
+            <i class='bx bx-right-arrow-alt' ></i>
+        </div>
+        </div>
+        <div class="categories-container">
+        <div class="box box1">
+            <img src="img/fried.jpg" alt="cat1">
+            <h2>Fried Rice</h2>
+            <span>10 Items</span>
+            <i class='bx bx-right-arrow-alt' ></i>
+        </div>
+        <div class="box box2">
+            <img src="img/dessert.jpg" alt="cat1">
+            <h2>Desserts</h2>
+            <span>14 Items</span>
+            <i class='bx bx-right-arrow-alt' ></i>
+        </div>
+        <div class="box box3">
+            <img src="img/Sam.jpg" alt="cat1">
+            <h2>Snacks</h2>
+            <span>10 Items</span>
+            <i class='bx bx-right-arrow-alt' ></i>
+        </div>
+        <div class="box box4">
+            <img src="img/bev.jpg" alt="cat1">
+            <h2>Beverages</h2>
+            <span>10 Items</span>
+            <i class='bx bx-right-arrow-alt' ></i>
+        </div>
+        </div>
+    </section>
+    <section class="products" id="products">
+        <div class="heading">
+            <h1><span>Special Favourites <br></span>On-demand by customers<br></h1>
+            <a href="#" class="btn">Order Now<i class="bx bx-right-arrow-alt"></i></a>
+        </div>
+        <div class="products-container">
+            <div class="box">
+                <img src="img/Bir.jpg" alt="">
+                <h1>Special Dum Biryani</h1>
+                <h3 class="price">$10.99 <span>2P</span></h3>
+                <i class='bx bxs-bowl-hot'></i>
+                <i class='bx bxs-happy-heart-eyes' ></i>
+                <span class="discount">-19%</span>
+            </div>
+            <div class="box">
+                <img src="img/meals.jpg" alt="">
+                <h1>Full-Meals</h1>
+                <h3 class="price">$15.99 <span>3P</span></h3>
+                <i class='bx bxs-bowl-hot'></i>
+                <i class='bx bxs-happy-heart-eyes' ></i>
+                <span class="discount">-10%</span>
+            </div>
+            <div class="box">
+                <img src="img/Fish.jpg" alt="">
+                <h1>Chicken Curry</h1>
+                <h3 class="price">$8.99 <span>1P</span></h3>
+                <i class='bx bxs-bowl-hot'></i>
+                <i class='bx bxs-happy-heart-eyes' ></i>
+                <span class="discount">-9%</span>
+            </div>
+            <div class="box">
+                <img src="img/fried.jpg" alt="">
+                <h1>Vegetable Fried Rice</h1>
+                <h3 class="price">$6.99 <span>2P</span></h3>
+                <i class='bx bxs-bowl-hot'></i>
+                <i class='bx bxs-happy-heart-eyes' ></i>
+                <span class="discount">-9%</span>
+            </div>
+            <div class="box">
+                <img src="img/Nonveg.jpg" alt="">
+                <h1>Fried Fish</h1>
+                <h3 class="price">$6.99 <span>2P</span></h3>
+                <i class='bx bxs-bowl-hot'></i>
+                <i class='bx bxs-happy-heart-eyes' ></i>
+                <span class="discount">-9%</span>
+            </div>
+            <div class="box">
+                <img src="img/Rolls.jpg" alt="">
+                <h1>Rolls & Curry</h1>
+                <h3 class="price">$6.99 <span>2P</span></h3>
+                <i class='bx bxs-bowl-hot'></i>
+                <i class='bx bxs-happy-heart-eyes' ></i>
+                <span class="discount">-9%</span>
+            </div>
+        </div>
+    </section>
+        <section class="about" id="about">
+            <img src="img/Banner5.jpg" alt="">
+            <div class="about-text">
+                <span>About Us</span>
+                <p>Foody is your ultimate destination for delicious and covenient online food ordering. We Connect you with your favorite local restaurents, bringing a variety of cuisines right to your doorstep with just a few clicks.At Foody we are passionate about food and convenience. Our platform is designed to make your life easier by offering a seamless and user-friendly way to order food.</p>
+                <p>With Foody, savor the flavors you love without the hassle of cooking or stepping out. Your cravings, delivered.</p>
+                <a href="#" class="btn">Learn More<i class="bx bx-right-arrow-alt"></i></a>
+            </div>
+        </section>
+        <section class="customers" id="customers">
+            <h2>Your heartfelt appreciations. Thank you</h2>
+            <div class="customers-container">
+                <div class="box">
+                    <i class='bx bxs-quote-left'></i>
+                    <div class="stars">
+                        <i class='bx bxs-star' ></i>
+                        <i class='bx bxs-star' ></i>
+                        <i class='bx bxs-star' ></i>
+                        <i class='bx bxs-star' ></i>
+                        <i class='bx bxs-star' ></i>
+                    </div>
+                    <p>Foody has transformed my mealtime routine! the variety of restaurents available and the ease of ordering make it my go-to-app for food delivery.</p>
+                    <i class='bx bxs-quote-right' ></i>
+                    <div class="review-profile">
+                        <img src="Person/p1.jpg" alt="">
+                        <h3>Jake Oberoy</h3>
+                    </div>
+                </div>
+                <div class="box">
+                    <i class='bx bxs-quote-left'></i>
+                    <div class="stars">
+                        <i class='bx bxs-star' ></i>
+                        <i class='bx bxs-star' ></i>
+                        <i class='bx bxs-star' ></i>
+                        <i class='bx bxs-star' ></i>
+                    </div>
+                    <p>I love how quickly my orders arrive, and the quality is always top-notch. Foody has never let me down.</p>
+                    <i class='bx bxs-quote-right' ></i>
+                    <div class="review-profile">
+                        <img src="Person/p2.jpg" alt="">
+                        <h3>Mia Thompson</h3>
+                    </div>
+                </div>
+                <div class="box">
+                    <i class='bx bxs-quote-left'></i>
+                    <div class="stars">
+                        <i class='bx bxs-star' ></i>
+                        <i class='bx bxs-star' ></i>
+                        <i class='bx bxs-star' ></i>
+                        <i class='bx bxs-star' ></i>
+                        <i class='bx bxs-star' ></i>
+                    </div>
+                    <p>As a busy professional, I rely on Foody for my meals. The selection is amazing, and the service is impeccable!</p>
+                    <i class='bx bxs-quote-right' ></i>
+                    <div class="review-profile">
+                        <img src="Person/p3.jpg" alt="">
+                        <h3>Mike Spectre</h3>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="footer">
+                <div class="footer-box">
+                    <a href="#" class="logo"><i class='bx bxs-food-menu' ></i>Foody</a>
+                    <p>NorthWest 42 Main building, 7th Church St, New York 10022</p>
+                    <div class="social">
+                        <a href="#"><i class='bx bxl-facebook' ></i></a>
+                        <a href="#"><i class='bx bxl-reddit' ></i></a>
+                        <a href="#"><i class='bx bxl-instagram' ></i></a>
+                        <a href="#"><i class='bx bxl-pinterest' ></i></a>
+                        <a href="#"><i class='bx bxl-youtube' ></i></a>
+                    </div>
+                </div>
+                <div class="footer-box">
+                    <h2>Categories</h2>
+                    <a href="#">Starters</a>
+                    <a href="#">Pasta & soups</a>
+                    <a href="#">Full-course Meals</a>
+                    <a href="#">Beverages</a>
+                    <a href="#">Desserts</a>
+                </div>
+                <div class="footer-box">
+                    <h2>Useful Links</h2>
+                    <a href="#">Payments & Tax</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Delivery Availability</a>
+                    <a href="#">Return Policy</a>
+                </div>
+                <div class="footer-box">
+                    <h2>Newsletter</h2>
+                    <p>Get 10% Discount with <br>Email Newsletter</p>
+                    <form action="">
+                        <i class='bx bx-envelope' ></i>
+                        <input type="email" name="" id="" placeholder="Enter Your Email">
+                        <i class="bx bx-arrow-back bx-rotate-180"></i>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <div class="copyright">
+            <p>&#169; Foody. All Rights Reserved.</p>
+        </div>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+    <!--Sai Ram Reddy-->
+</body>
+</html>
